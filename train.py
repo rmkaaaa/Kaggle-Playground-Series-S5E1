@@ -12,3 +12,9 @@ def read(split):
     if not df.id.is_unique or df.duplicated(["date", *SERIES]).any():
         raise ValueError("Duplicate observations")
     return df
+
+
+def calendar(df):
+    date = df.date.dt
+    return df.assign(year=date.year, month=date.month, weekday=date.weekday,
+                     week=(date.dayofyear - 1) // 7)
