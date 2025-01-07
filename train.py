@@ -25,3 +25,11 @@ def observed(df):
     if clean.empty or clean.num_sold.min() <= 0:
         raise ValueError("Expected positive observed demand")
     return clean
+
+
+def split(df, start):
+    past = df[df.year < start]
+    future = df[df.year.between(start, start + 2)]
+    if past.empty or future.empty:
+        raise ValueError("Empty time window")
+    return past, future
