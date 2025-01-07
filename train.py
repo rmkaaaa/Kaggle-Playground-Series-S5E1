@@ -18,3 +18,10 @@ def calendar(df):
     date = df.date.dt
     return df.assign(year=date.year, month=date.month, weekday=date.weekday,
                      week=(date.dayofyear - 1) // 7)
+
+
+def observed(df):
+    clean = df.dropna(subset=["num_sold"])
+    if clean.empty or clean.num_sold.min() <= 0:
+        raise ValueError("Expected positive observed demand")
+    return clean
