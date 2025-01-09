@@ -37,3 +37,8 @@ def split(df, start):
 
 def mape(actual, predicted):
     return np.mean(np.abs(predicted / np.asarray(actual) - 1)) * 100
+
+
+def lookup(history, future, keys, field="num_sold"):
+    medians = history.groupby(keys)[field].median()
+    return future[keys].join(medians, on=keys)[field]
