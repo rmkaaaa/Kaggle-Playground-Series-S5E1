@@ -33,3 +33,7 @@ def split(df, start):
     if past.empty or future.empty:
         raise ValueError("Empty time window")
     return past, future
+
+
+def mape(actual, predicted):
+    return np.mean(np.abs(predicted / np.asarray(actual) - 1)) * 100
