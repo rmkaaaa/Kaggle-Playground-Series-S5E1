@@ -50,3 +50,9 @@ def fallback(history, future):
     relative = history.num_sold / lookup(history, history, keys)
     multiplier = lookup(history.assign(ratio=relative), future, ["store"], "ratio")
     return (midpoint * multiplier).fillna(history.num_sold.median())
+
+
+def forecasts(history, future):
+    base = lookup(history, future, SERIES).fillna(fallback(history, future))
+    yield "global", np.full(len(future), history.num_sold.median())
+    yield "series", base
