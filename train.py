@@ -42,3 +42,11 @@ def mape(actual, predicted):
 def lookup(history, future, keys, field="num_sold"):
     medians = history.groupby(keys)[field].median()
     return future[keys].join(medians, on=keys)[field]
+
+
+def fallback(history, future):
+    keys = ["country", "product"]
+    midpoint = lookup(history, future, keys)
+    relative = history.num_sold / lookup(history, history, keys)
+    multiplier = lookup(history.assign(ratio=relative), future, ["store"], "ratio")
+    return (midpoint * multiplier).fillna(history.num_sold.median())
