@@ -56,3 +56,5 @@ def forecasts(history, future):
     base = lookup(history, future, SERIES).fillna(fallback(history, future))
     yield "global", np.full(len(future), history.num_sold.median())
     yield "series", base
+    monthly = lookup(history, future, SERIES + ["month"])
+    yield "month", monthly.fillna(base)
