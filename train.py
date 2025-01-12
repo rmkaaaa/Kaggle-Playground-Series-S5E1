@@ -58,3 +58,5 @@ def forecasts(history, future):
     yield "series", base
     monthly = lookup(history, future, SERIES + ["month"])
     yield "month", monthly.fillna(base)
+    full = lookup(history, future, SERIES + ["month", "weekday"])
+    yield "weekday", full.fillna(monthly).fillna(base)
