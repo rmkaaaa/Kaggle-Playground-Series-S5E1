@@ -60,3 +60,6 @@ def forecasts(history, future):
     yield "month", monthly.fillna(base)
     full = lookup(history, future, SERIES + ["month", "weekday"])
     yield "weekday", full.fillna(monthly).fillna(base)
+    annual = SERIES + ["year"]
+    scale = lookup(history, history, annual)
+    ratios = history.assign(relative=history.num_sold / scale)
