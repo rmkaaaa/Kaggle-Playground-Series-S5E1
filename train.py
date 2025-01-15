@@ -63,3 +63,6 @@ def forecasts(history, future):
     annual = SERIES + ["year"]
     scale = lookup(history, history, annual)
     ratios = history.assign(relative=history.num_sold / scale)
+    keys = ["country", "product", "week"]
+    season = lookup(ratios, future, keys, "relative").fillna(1)
+    past_season = lookup(ratios, history, keys, "relative")
