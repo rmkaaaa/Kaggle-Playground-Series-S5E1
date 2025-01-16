@@ -66,3 +66,6 @@ def forecasts(history, future):
     keys = ["country", "product", "week"]
     season = lookup(ratios, future, keys, "relative").fillna(1)
     past_season = lookup(ratios, history, keys, "relative")
+    daily = ratios.assign(residual=ratios.relative / past_season)
+    effect = lookup(daily, future, ["weekday"], "residual").fillna(1)
+    yield "pooled", base * season * effect
