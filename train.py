@@ -72,3 +72,4 @@ def forecasts(history, future):
     last = history[history.year == history.year.max()]
     recent = lookup(last, future, SERIES).fillna(base)
     yield "recent", recent * season * effect
+    yield "shrink", (recent + base) / 2 * season * effect
