@@ -73,3 +73,9 @@ def forecasts(history, future):
     recent = lookup(last, future, SERIES).fillna(base)
     yield "recent", recent * season * effect
     yield "shrink", (recent + base) / 2 * season * effect
+
+
+def evaluate(history, future):
+    truth = future.num_sold
+    features = future.drop(columns="num_sold")
+    return {name: mape(truth, pred) for name, pred in forecasts(history, features)}
