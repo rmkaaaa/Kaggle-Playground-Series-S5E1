@@ -69,3 +69,6 @@ def forecasts(history, future):
     daily = ratios.assign(residual=ratios.relative / past_season)
     effect = lookup(daily, future, ["weekday"], "residual").fillna(1)
     yield "pooled", base * season * effect
+    last = history[history.year == history.year.max()]
+    recent = lookup(last, future, SERIES).fillna(base)
+    yield "recent", recent * season * effect
