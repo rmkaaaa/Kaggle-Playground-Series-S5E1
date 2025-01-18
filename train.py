@@ -96,3 +96,20 @@ def submit(test, predicted):
         raise ValueError("Nonpositive or missing forecast")
     sample["num_sold"] = np.asarray(predicted)
     sample.to_csv("submission.csv", index=False)
+
+
+def main():
+    train, test = calendar(read("train")), calendar(read("test"))
+    if train.date.max() >= test.date.min():
+        raise ValueError("Overlapping dates")
+    clean = observed(train)
+    scores = backtest(clean)
+    best = scores[2013].idxmin()
+    print(best, scores)
+    scores.to_csv("scores.csv", float_format="%.6f")
+    train.groupby(SERIES).num_sold.count().to_csv("coverage.csv")
+    submit(test, dict(forecasts(clean, test))[best])
+
+
+if __name__ == "__main__":
+    main()
