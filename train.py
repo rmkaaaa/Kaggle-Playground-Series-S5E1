@@ -79,3 +79,10 @@ def evaluate(history, future):
     truth = future.num_sold
     features = future.drop(columns="num_sold")
     return {name: mape(truth, pred) for name, pred in forecasts(history, features)}
+
+
+def backtest(train):
+    scores = {}
+    for start in (2013, 2014):
+        scores[start] = evaluate(*split(train, start))
+    return pd.DataFrame(scores)
