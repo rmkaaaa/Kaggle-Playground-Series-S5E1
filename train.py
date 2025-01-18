@@ -86,3 +86,13 @@ def backtest(train):
     for start in (2013, 2014):
         scores[start] = evaluate(*split(train, start))
     return pd.DataFrame(scores)
+
+
+def submit(test, predicted):
+    sample = pd.read_csv(DATA / "sample_submission.csv")
+    if not np.array_equal(sample.id, test.id):
+        raise ValueError("Test IDs out of order")
+    if not np.isfinite(predicted).all() or np.min(predicted) <= 0:
+        raise ValueError("Nonpositive or missing forecast")
+    sample["num_sold"] = np.asarray(predicted)
+    sample.to_csv("submission.csv", index=False)
