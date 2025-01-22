@@ -10,3 +10,7 @@ class ForecastTests(unittest.TestCase):
 
     def test_missing(self):
         self.assertEqual(len(t.observed(pd.DataFrame({"num_sold": [1, None]}))), 1)
+
+    def test_zero(self):
+        with self.assertRaises(ValueError):
+            t.observed(pd.DataFrame({"num_sold": [0]}))
