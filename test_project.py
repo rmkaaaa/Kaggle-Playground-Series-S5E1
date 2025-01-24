@@ -18,3 +18,8 @@ class ForecastTests(unittest.TestCase):
     def test_leap_day(self):
         df = t.calendar(pd.DataFrame({"date": pd.to_datetime(["2016-02-29"])}))
         self.assertEqual((df.weekday[0], df.month[0]), (0, 2))
+
+    def test_split(self):
+        past, future = t.split(pd.DataFrame({"year": range(2012, 2019)}), 2014)
+        self.assertEqual(future.year.tolist(), [2014, 2015, 2016])
+        self.assertLess(past.year.max(), future.year.min())
