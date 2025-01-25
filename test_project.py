@@ -23,3 +23,11 @@ class ForecastTests(unittest.TestCase):
         past, future = t.split(pd.DataFrame({"year": range(2012, 2019)}), 2014)
         self.assertEqual(future.year.tolist(), [2014, 2015, 2016])
         self.assertLess(past.year.max(), future.year.min())
+
+    def test_unknown_country(self):
+        past = t.calendar(pd.DataFrame(dict(date=pd.to_datetime(["2012-01-01"]),
+                                            country=["A"], store=["S"], product=["P"],
+                                            num_sold=[15])))
+        future = past.drop(columns="num_sold").assign(country="B")
+        for name, pred in t.forecasts(past, future):
+            self.assertEqual(pred[0], 15, name)
