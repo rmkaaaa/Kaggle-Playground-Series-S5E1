@@ -31,3 +31,8 @@ class ForecastTests(unittest.TestCase):
         future = past.drop(columns="num_sold").assign(country="B")
         for name, pred in t.forecasts(past, future):
             self.assertEqual(pred[0], 15, name)
+
+    def test_output(self):
+        result = pd.read_csv("submission.csv")
+        self.assertTrue(result.id.equals(t.read("test").id))
+        self.assertTrue(result.num_sold.between(0, float("inf"), inclusive="neither").all())
