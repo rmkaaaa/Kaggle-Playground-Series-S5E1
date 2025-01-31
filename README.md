@@ -24,4 +24,17 @@ The last observed year provides a better level than the long-run median here. We
 
 **Итог.** Медиана за последний год с поправками на неделю и день недели дала меньшую ошибку в обоих окнах. Для 2017–2019 годов получено 98 550 прогнозов. Публичная таблица лидеров не использовалась.
 
+## Reproduce
+
+Place train.csv, test.csv, sample_submission.csv under `data/`. From the repository root, use Python 3.12 in a fresh virtual environment.
+
+```sh
+python -m pip install -r requirements.txt
+shasum -a 256 -c inputs.sha256
+OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=1 python train.py
+python -m unittest
+```
+
+The local submission.csv stays outside Git. No leaderboard submission is included.
+
 Git author and committer dates were reconstructed retrospectively to reflect a 2025 study schedule.
